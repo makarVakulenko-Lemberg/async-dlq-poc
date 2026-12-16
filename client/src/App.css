@@ -1,0 +1,208 @@
+:root {
+  --bg: #eef1f4;
+  --card: #ffffff;
+  --ink: #1a2332;
+  --muted: #5c6b7a;
+  --line: #d5dde6;
+  --accent: #1f4e89;
+  --good: #1b7f4e;
+  --good-bg: #e8f6ee;
+  --warn: #8a5a00;
+  --warn-bg: #fff6e5;
+  --bad: #b42318;
+  --bad-bg: #fdecea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+
+h2 { margin: 0 0 12px; font-size: 15px; }
+
+.lede, .hint { margin: 0; color: var(--muted); }
+
+.status {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.status.ok { color: var(--good); border-color: #b7e0c8; background: var(--good-bg); }
+.status.bad { color: var(--bad); border-color: #f3c1bb; background: var(--bad-bg); }
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.flow span { display: inline-flex; align-items: center; gap: 8px; }
+
+.flow b {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.flow i {
+  width: 18px;
+  height: 1px;
+  background: #9aabbd;
+  display: inline-block;
+}
+
+.flow .dead { border-color: #f0c2bc; background: var(--bad-bg); }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.runbox { display: flex; flex-direction: column; gap: 6px; }
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+input[type="text"], input:not([type]), input[type="number"] {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  width: 120px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.55; cursor: default; }
+.primary { background: var(--accent); color: white; }
+.secondary { background: var(--ink); color: white; }
+
+.queues {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.queue strong {
+  display: block;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  margin: 4px 0;
+}
+
+.queue .name { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.queue.retry strong { color: var(--warn); }
+.queue.dlq strong { color: var(--bad); }
+.queue small { color: var(--muted); }
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 12px;
+}
+
+ol, ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.event, .parked {
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #f7f9fb;
+  border: 1px solid var(--line);
+}
+
+.event.charged { background: var(--good-bg); border-color: #c6ead4; }
+.event.retry { background: var(--warn-bg); border-color: #f0ddb0; }
+.event.dead, .parked { background: var(--bad-bg); border-color: #f3c7c2; }
+
+.event b, .parked b { font-family: ui-monospace, Consolas, monospace; }
+.meta { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.empty { color: var(--muted); margin: 0; }
+
+@media (max-width: 800px) {
+  header, .columns, .queues { display: block; }
+  .queue { margin-top: 12px; }
+  .status { margin-top: 10px; }
+}
